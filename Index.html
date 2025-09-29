@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Una Invitación Especial</title>
+    <!-- Tailwind CSS para un diseño moderno y responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts para una tipografía elegante -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos personalizados y animación de corazones */
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden; /* Evita el desbordamiento de los corazones */
+        }
+        .font-cursive {
+            font-family: 'Great Vibes', cursive;
+        }
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            opacity: 0;
+            animation: fall 8s linear infinite;
+        }
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #ff69b4; /* Color rosa de los corazones */
+            border-radius: 50%;
+        }
+        .heart::before {
+            top: -10px;
+            left: 0;
+        }
+        .heart::after {
+            top: 0;
+            left: 10px;
+        }
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-rose-100 via-purple-200 to-pink-200 min-h-screen flex items-center justify-center p-4">
+    
+    <!-- Contenedor para la lluvia de corazones -->
+    <div id="hearts-container" class="absolute top-0 left-0 w-full h-full pointer-events-none"></div>
+
+    <!-- Tarjeta de invitación -->
+    <div id="invitation-card" class="bg-white/80 backdrop-blur-sm p-8 md:p-12 rounded-2xl shadow-2xl text-center max-w-lg w-full transition-all duration-500">
+        <h1 class="font-cursive text-5xl md:text-7xl text-pink-600 mb-4">Querida Lizeth Álvarez</h1>
+        
+        <p class="text-gray-700 text-lg md:text-xl leading-relaxed mb-6">
+            Me harías el gran honor de salir conmigo en una cita especial este
+            <strong class="text-purple-700">sábado 5 de octubre</strong>.
+        </p>
+        
+        <p class="text-gray-600 text-base md:text-lg mb-8">
+            Nuestra tarde comenzaría con diversión en <b class="font-semibold text-gray-800">Fun City</b> y terminaría con una deliciosa cena en <b class="font-semibold text-gray-800">Carl's Jr.</b>, todo en <b class="font-semibold text-gray-800">Plaza Europlaza</b>.
+        </p>
+
+        <div class="mb-8">
+            <p class="text-gray-700 text-lg">Atentamente,</p>
+            <p class="font-cursive text-4xl md:text-5xl text-pink-500">Miguel Francisco Cortés Álvarez</p>
+        </div>
+
+        <button id="accept-button" class="bg-pink-500 text-white font-bold py-3 px-8 rounded-full shadow-lg transform hover:scale-110 transition-all duration-300 ease-in-out focus:outline-none focus:ring-4 focus:ring-pink-300">
+            ¡Acepto!
+        </button>
+    </div>
+
+    <!-- Mensaje de confirmación (oculto inicialmente) -->
+    <div id="confirmation-message" class="hidden bg-white/90 backdrop-blur-sm p-12 rounded-2xl shadow-2xl text-center max-w-lg w-full">
+         <h2 class="font-cursive text-6xl text-pink-600 mb-6">¡Qué Alegría!</h2>
+         <p class="text-gray-800 text-2xl">¡Contaré los segundos para nuestro día!</p>
+         <p class="text-gray-600 text-xl mt-4">- Miguel</p>
+    </div>
+
+
+    <script>
+        const acceptButton = document.getElementById('accept-button');
+        const invitationCard = document.getElementById('invitation-card');
+        const confirmationMessage = document.getElementById('confirmation-message');
+        const heartsContainer = document.getElementById('hearts-container');
+
+        // Función para crear un corazón que cae
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            // Rotación inicial para que no se vean como cuadrados al inicio
+            heart.style.transform = 'rotate(45deg)'; 
+            heart.style.left = `${Math.random() * 100}vw`;
+            heart.style.animationDelay = `${Math.random() * 5}s`;
+            heart.style.animationDuration = `${5 + Math.random() * 5}s`; // Duración variada
+
+            heartsContainer.appendChild(heart);
+
+            // Eliminar el corazón del DOM después de que la animación termine
+            setTimeout(() => {
+                heart.remove();
+            }, 10000);
+        }
+
+        acceptButton.addEventListener('click', () => {
+            // Ocultar la tarjeta de invitación con una animación
+            invitationCard.classList.add('transform', 'scale-0', 'opacity-0');
+
+            // Mostrar el mensaje de confirmación después de la animación
+            setTimeout(() => {
+                invitationCard.classList.add('hidden');
+                confirmationMessage.classList.remove('hidden');
+                confirmationMessage.classList.add('transform', 'scale-100', 'opacity-100');
+            }, 500);
+            
+            // Generar una lluvia de corazones
+            for (let i = 0; i < 50; i++) {
+                createHeart();
+            }
+        });
+    </script>
+</body>
+</html>
+
